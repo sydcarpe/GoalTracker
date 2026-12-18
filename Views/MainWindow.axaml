@@ -1,0 +1,475 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GoalTracker.ViewModels"
+        xmlns:controls="using:GoalTracker.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="480"
+        x:Class="GoalTracker.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Goal Tracker"
+        Width="800"
+        Height="444"
+        WindowStartupLocation="Manual"
+        WindowState="Maximized"
+        WindowDecorations="None"
+        Background="#FDE8EF"
+        Foreground="#4C2434"
+        FontSize="16">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding EscapeCommand}"/>
+    </Window.KeyBindings>
+
+    <Window.Styles>
+        <Style Selector="Button.primary">
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="MinWidth" Value="88"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Background" Value="#C4537A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#C4537A"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover">
+            <Setter Property="Background" Value="#A33E64"/>
+        </Style>
+        <Style Selector="Button.primary:pressed">
+            <Setter Property="Background" Value="#8E3658"/>
+        </Style>
+        <Style Selector="Button.primary:disabled">
+            <Setter Property="Background" Value="#F0C6D4"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="Button.secondary">
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#C4537A"/>
+            <Setter Property="BorderBrush" Value="#C4537A"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.secondary:pointerover">
+            <Setter Property="Background" Value="#FFF5F8"/>
+        </Style>
+
+        <Style Selector="Button.quiet">
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="MinWidth" Value="76"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#C4537A"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.quiet:pointerover">
+            <Setter Property="Background" Value="#FDE8EF"/>
+        </Style>
+
+        <Style Selector="Button.tab">
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#8E5B6D"/>
+            <Setter Property="BorderBrush" Value="#F0C6D4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.tab:pointerover">
+            <Setter Property="Background" Value="#FFF5F8"/>
+        </Style>
+        <Style Selector="Button.tab.active">
+            <Setter Property="Background" Value="#C4537A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#C4537A"/>
+        </Style>
+        <Style Selector="Button.tab.active:pointerover">
+            <Setter Property="Background" Value="#A33E64"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="ToggleButton.check">
+            <Setter Property="Width" Value="48"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="#C4537A"
+                            BorderThickness="2"
+                            CornerRadius="24"/>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToggleButton.check:checked">
+            <Setter Property="Background" Value="#F8D5E3"/>
+        </Style>
+
+        <Style Selector="ToggleButton.switch">
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#C4537A"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="#C4537A"
+                            BorderThickness="2"
+                            CornerRadius="12"
+                            MinHeight="48">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          FontSize="17"
+                                          FontWeight="SemiBold"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToggleButton.switch:checked">
+            <Setter Property="Background" Value="#C4537A"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ToggleButton.switch:pointerover">
+            <Setter Property="Opacity" Value="0.92"/>
+        </Style>
+
+        <Style Selector="TextBox.field">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#4C2434"/>
+            <Setter Property="BorderBrush" Value="#F0C6D4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="TextBox.field:focus">
+            <Setter Property="BorderBrush" Value="#C4537A"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <Style Selector="CalendarDatePicker.field">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="#8E5B6D"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#8E5B6D"/>
+        </Style>
+        <Style Selector="TextBlock.task.done">
+            <Setter Property="TextDecorations" Value="Strikethrough"/>
+            <Setter Property="Opacity" Value="0.5"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid MaxWidth="800" Margin="8">
+        <Grid RowDefinitions="Auto,Auto,*,Auto" IsVisible="{Binding !IsEditing}">
+            <Border Background="White"
+                    BorderBrush="#F0C6D4"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    Padding="12,10">
+                <StackPanel Spacing="0">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock Text="{Binding Title}"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <Button Grid.Column="1"
+                                Classes="secondary"
+                                Content="Close"
+                                MinWidth="84"
+                                Command="{Binding RequestCloseCommand}"/>
+                        <Button Grid.Column="2"
+                                Classes="primary"
+                                Content="Edit"
+                                MinWidth="84"
+                                Command="{Binding BeginEditCommand}"/>
+                    </Grid>
+                    <TextBlock Text="{Binding Description}"
+                               Margin="0,4,0,0"
+                               FontSize="15"
+                               Classes="muted"
+                               TextWrapping="Wrap"
+                               MaxLines="1"
+                               TextTrimming="CharacterEllipsis"
+                               IsVisible="{Binding HasDescription}"/>
+                    <TextBlock Text="{Binding ProgressLabel}"
+                               Margin="0,6,0,4"
+                               FontSize="15"
+                               FontWeight="SemiBold"/>
+                    <controls:TaskProgressBar Percent="{Binding ProgressPercent}" Height="12"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="1"
+                        Margin="0,6,0,0"
+                        Spacing="2"
+                        IsVisible="{Binding ShowTimeline}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <TextBlock Text="{Binding StartLabel}"
+                               Classes="muted"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <controls:TimelineBar Grid.Column="1"
+                                          Height="20"
+                                          Position="{Binding TimelinePercent}"
+                                          VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding EndLabel}"
+                               Classes="muted"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Text="{Binding TimelineHint}"
+                           Classes="muted"
+                           FontSize="13"
+                           TextWrapping="NoWrap"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+
+            <Grid Grid.Row="2" Margin="0,6,0,0" RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Classes="tab"
+                            Classes.active="{Binding ShowingTasks}"
+                            Content="Tasks"
+                            Command="{Binding ShowTasksCommand}"/>
+                    <Button Grid.Column="1"
+                            Classes="tab"
+                            Classes.active="{Binding ShowingNotes}"
+                            Content="Notes"
+                            Command="{Binding ShowNotesCommand}"/>
+                </Grid>
+
+                <Panel Grid.Row="1" Margin="0,8,0,0">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                  IsVisible="{Binding ShowingTasks}">
+                        <ItemsControl ItemsSource="{Binding Tasks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TaskItemViewModel">
+                                    <Border Margin="0,0,0,8"
+                                            Padding="8,6"
+                                            MinHeight="60"
+                                            Background="White"
+                                            BorderBrush="#F0C6D4"
+                                            BorderThickness="1"
+                                            CornerRadius="12">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                            <Grid Width="48" Height="48" VerticalAlignment="Center">
+                                                <ToggleButton Classes="check"
+                                                              IsChecked="{Binding IsCompleted, Mode=TwoWay}"/>
+                                                <TextBlock Text="✓"
+                                                           FontSize="22"
+                                                           FontWeight="Bold"
+                                                           Foreground="#C4537A"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           IsHitTestVisible="False"
+                                                           IsVisible="{Binding IsCompleted}"/>
+                                            </Grid>
+                                            <TextBlock Grid.Column="1"
+                                                       Classes="task"
+                                                       Classes.done="{Binding IsCompleted}"
+                                                       Text="{Binding Title}"
+                                                       FontSize="18"
+                                                       TextWrapping="Wrap"
+                                                       VerticalAlignment="Center"/>
+                                            <Button Grid.Column="2"
+                                                    Classes="quiet"
+                                                    Content="Delete"
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding RemoveCommand}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Text="No tasks yet. Add the steps that get you to this goal."
+                               IsVisible="{Binding ShowingTasksEmpty}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="24"
+                               FontSize="17"
+                               Classes="muted"/>
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                  IsVisible="{Binding ShowingNotes}">
+                        <ItemsControl ItemsSource="{Binding Notes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:NoteItemViewModel">
+                                    <Border Margin="0,0,0,8"
+                                            Padding="12,10"
+                                            Background="White"
+                                            BorderBrush="#F0C6D4"
+                                            BorderThickness="1"
+                                            CornerRadius="12">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding WhenLabel}"
+                                                           FontSize="13"
+                                                           Classes="muted"/>
+                                                <TextBlock Text="{Binding Text}"
+                                                           FontSize="17"
+                                                           TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="1"
+                                                    Classes="quiet"
+                                                    Content="Delete"
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding RemoveCommand}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Text="No notes yet. Add a progress update when something changes."
+                               IsVisible="{Binding ShowingNotesEmpty}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="24"
+                               FontSize="17"
+                               Classes="muted"/>
+                </Panel>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,6,0,0">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8"
+                      IsVisible="{Binding ShowingTasks}">
+                    <TextBox Classes="field"
+                             PlaceholderText="Add a task"
+                             Text="{Binding NewTaskText, Mode=TwoWay}"
+                             VerticalAlignment="Center">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding AddTaskCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                    <Button Grid.Column="1"
+                            Classes="primary"
+                            Content="Add"
+                            Command="{Binding AddTaskCommand}"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8"
+                      IsVisible="{Binding ShowingNotes}">
+                    <TextBox Classes="field"
+                             PlaceholderText="Note or progress update"
+                             Text="{Binding NewNoteText, Mode=TwoWay}"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             MinHeight="48"
+                             MaxHeight="72"/>
+                    <Button Grid.Column="1"
+                            Classes="primary"
+                            Content="Add"
+                            VerticalAlignment="Stretch"
+                            Command="{Binding AddNoteCommand}"/>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding IsEditing}">
+            <TextBlock Text="Edit goal"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Margin="2,0,0,8"/>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Name" Classes="label"/>
+                    <TextBox Classes="field"
+                             PlaceholderText="Goal name"
+                             Text="{Binding DraftTitle, Mode=TwoWay}"/>
+                    <TextBlock Text="Description" Classes="label"/>
+                    <TextBox Classes="field"
+                             PlaceholderText="What does finishing look like?"
+                             Text="{Binding DraftDescription, Mode=TwoWay}"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             MinHeight="56"
+                             MaxHeight="72"/>
+                    <ToggleButton Classes="switch"
+                                  Margin="0,4,0,0"
+                                  Content="Show timeline"
+                                  IsChecked="{Binding DraftShowTimeline, Mode=TwoWay}"/>
+                    <TextBlock Text="Optional. Your progress bar still follows tasks."
+                               Classes="muted"
+                               FontSize="13"
+                               TextWrapping="Wrap"/>
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="8"
+                          IsVisible="{Binding DraftShowTimeline}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Starts" Classes="label"/>
+                            <CalendarDatePicker Classes="field"
+                                                PlaceholderText="Start"
+                                                SelectedDate="{Binding DraftStart, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <TextBlock Text="Ends" Classes="label"/>
+                            <CalendarDatePicker Classes="field"
+                                                PlaceholderText="End"
+                                                SelectedDate="{Binding DraftEnd, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding DateError}"
+                               Foreground="#9E2348"
+                               FontSize="15"
+                               TextWrapping="Wrap"
+                               IsVisible="{Binding HasDateError}"/>
+                </StackPanel>
+            </ScrollViewer>
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="8"
+                  Margin="0,8,0,0">
+                <Button Classes="secondary"
+                        Content="Cancel"
+                        Command="{Binding CancelEditCommand}"/>
+                <Button Grid.Column="1"
+                        Classes="primary"
+                        Content="Save"
+                        Command="{Binding SaveGoalCommand}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
